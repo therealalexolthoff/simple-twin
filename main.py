@@ -28,4 +28,8 @@ def respond_basic(message,history):
     )
     return response.choices[0].message.content
 
-gr.ChatInterface(fn=respond_basic).launch()
+
+gr.ChatInterface(fn=respond_basic).launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 8080))
+)
